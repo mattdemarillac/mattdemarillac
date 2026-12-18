@@ -1,0 +1,20 @@
+name: follow-sync
+on:
+  schedule:
+    - cron: "17 6 */2 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/follow-sync.sh
+        env:
+          GH_TOKEN: ${{ secrets.FOLLOW_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
