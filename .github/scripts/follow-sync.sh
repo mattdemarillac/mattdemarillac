@@ -11,7 +11,7 @@ following=$(gh api --paginate "users/$ME/following?per_page=100" --jq '.[].login
 looks_promo() {
   { gh api "users/$1" --jq '[.name,.bio,.company,.blog,.twitter_username]|map(. // "")|join(" ")'
     gh api "users/$1/repos?sort=pushed&per_page=10" --jq '.[]|(.name+" "+(.description // ""))'
-  } | grep -Eiq "$BAD"
+  } | grep -Ei "$BAD" >/dev/null
 }
 act() { # method user
   if [ "${DRY_RUN:-false}" = true ]; then echo "[dry] $1 $2"
